@@ -6,7 +6,7 @@
   "mixins": [
   ],
   "client": [
-    "MixinGatherHeaders",
+    "client.MixinGatherHeaders",
     "client.MixinClientConnection",
     "client.MixinMessageHandler"
   ],

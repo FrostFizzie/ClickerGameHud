@@ -1,4 +1,4 @@
-package com.frostfizzie.clickergamehud.mixins;
+package com.frostfizzie.clickergamehud.mixins.client;
 
 import com.frostfizzie.clickergamehud.Accessors.PlayerListMethods;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
@@ -14,12 +14,17 @@ public class MixinGatherHeaders implements PlayerListMethods {
 
     @Shadow @Nullable private Component footer;
 
+    @Shadow
+    private boolean visible;
+
     @Override
     public Component clickergamehud$getHeader() {
-        return header;
+        return this.header;
     }
     @Override
     public Component clickergamehud$getFooter() {
-        return footer;
+        return this.footer;
     }
+    @Override
+    public boolean clickergamehud$getVisible() {return this.visible;}
 }

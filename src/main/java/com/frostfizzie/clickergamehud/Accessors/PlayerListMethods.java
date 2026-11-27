@@ -10,4 +10,7 @@ public interface PlayerListMethods {
     default Component clickergamehud$getHeader() {
         return null;
     }
+    default boolean clickergamehud$getVisible() {
+        return false;
+    }
 }

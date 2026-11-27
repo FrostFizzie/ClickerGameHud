@@ -5,22 +5,16 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.core.Vec3i;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Display;
 
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.phys.AABB;
 
 
 import java.awt.*;
 import java.net.InetSocketAddress;
 import java.text.SimpleDateFormat;
-import java.util.Collection;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 import static com.frostfizzie.clickergamehud.client._1ClickerGameHUDClient.component;
 import static com.frostfizzie.clickergamehud.client._1ClickerGameHUDClient.miniMessage;
@@ -38,11 +32,11 @@ public class TagViewer extends Feature {
         }
             InetSocketAddress address = (InetSocketAddress) Objects.requireNonNull(client.getConnection()).getConnection().getRemoteAddress();
             IP = address.getAddress().getHostAddress() + ":" + address.getPort();
-        if (IP == null) return;
         if (!Objects.equals(IP, "148.113.223.138:25565")) return;
         assert Minecraft.getInstance().level != null;
-        List<Display.BlockDisplay> entities = Minecraft.getInstance().level.getEntitiesOfClass(Display.BlockDisplay.class, AABB.of(BoundingBox.fromCorners(new Vec3i(108007, 51, 2007), new Vec3i(108008, 51, 2008))));
-                 if (!entities.isEmpty() && client.gui.hud.getTabList().clickergamehud$getFooter() != null) {
+        String tagPattern = "^Your Rank:\r?\n\\s*« ❁?\\s*\\[[^\r\n]+(?:\\[\\+\\d+[^\r\n]*)*\\s*»$";
+        Component e = Optional.ofNullable(client.gui.hud.getTabList().clickergamehud$getFooter()).orElse(Component.literal(""));
+        if (e.getString().matches(tagPattern)) {
                      String rawFooter = MiniMessage.miniMessage().serialize(component(client.gui.hud.getTabList().clickergamehud$getFooter()));
                         prefix = rawFooter.length() > 1 ? miniMessage(rawFooter.split("<br>")[1]) : null;
                             }
@@ -55,6 +49,7 @@ public class TagViewer extends Feature {
         if (!Minecraft.getInstance().isMultiplayerServer() || Minecraft.getInstance().getConnection() == null || Minecraft.getInstance().getConnection().getServerData() == null || IP == null) return;
         if (!IP.equalsIgnoreCase("148.113.223.138:25565")) return;
         if (prefix == null) return;
+        if (client.gui.hud.getTabList().clickergamehud$getVisible()) return;
         int i = 0;
 
         Collection<MobEffectInstance> effects = Objects.requireNonNull(client.player)
